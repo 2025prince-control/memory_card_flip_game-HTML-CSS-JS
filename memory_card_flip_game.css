@@ -1,0 +1,94 @@
+:root {
+    --black: #2d3436;
+    --dark-red: #6c5ce7;
+    --white: #ffffff;
+    --card-back: #fab1a0;
+    --shadow: rgba(108, 92, 231, 0.3);
+    --accent: #fdcb6e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle, var(--dark-red), var(--black));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    padding: 35px 45px;
+    border-radius: 28px;
+    text-align: center;
+}
+
+.game h1 {
+    color: var(--white);
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 95px);
+    gap: 22px;
+    perspective: 1200px;
+}
+
+.card {
+    width: 95px;
+    height: 95px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.card.flip .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.front,
+.back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    box-shadow: 0 15px 30px var(--shadow);
+}
+
+.front {
+    background: var(--white);
+}
+
+.front img,
+.back img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.back {
+    background: var(--card-back);
+    transform: rotateY(180deg);
+    font-size: 34px;
+}
